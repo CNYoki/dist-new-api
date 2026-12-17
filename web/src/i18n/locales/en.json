@@ -3007,6 +3007,8 @@
     "Force JSON object or schema-conforming output": "Force JSON object or schema-conforming output",
     "Force operation": "Force operation",
     "Force recording IP addresses": "Force recording IP addresses",
+    "Content audit log": "Content audit log",
+    "Save every relay request body and the generated response to local files in the content_audit folder of the server log directory. These files contain user content and grow quickly.": "Save every relay request body and the generated response to local files in the content_audit folder of the server log directory. These files contain user content and grow quickly.",
     "Force SMTP authentication using AUTH LOGIN method": "Force SMTP authentication using AUTH LOGIN method",
     "Force-disabled two-factor authentication for the user": "Force-disabled two-factor authentication for the user",
     "Forest Whisper": "Forest Whisper",

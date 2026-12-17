@@ -54,6 +54,7 @@ const logSettingsSchema = z.object({
   log_setting: z.object({
     user_export_enabled: z.boolean(),
     max_range_days: z.number().int().min(1),
+    content_audit_enabled: z.boolean(),
   }),
   system_task_setting: z.object({
     retention_days: z.number().int().min(1),
@@ -68,6 +69,7 @@ type LogSettingsSectionProps = {
     ForceRecordIpLogEnabled: boolean
     'log_setting.user_export_enabled': boolean
     'log_setting.max_range_days': number
+    'log_setting.content_audit_enabled': boolean
     'system_task_setting.retention_days': number
   }
 }
@@ -86,6 +88,8 @@ export function LogSettingsSection(props: LogSettingsSectionProps) {
         user_export_enabled:
           props.defaultValues['log_setting.user_export_enabled'],
         max_range_days: props.defaultValues['log_setting.max_range_days'],
+        content_audit_enabled:
+          props.defaultValues['log_setting.content_audit_enabled'],
       },
       system_task_setting: {
         retention_days:
@@ -107,6 +111,10 @@ export function LogSettingsSection(props: LogSettingsSectionProps) {
     const changes = [
       ['LogConsumeEnabled', values.LogConsumeEnabled],
       ['ForceRecordIpLogEnabled', values.ForceRecordIpLogEnabled],
+      [
+        'log_setting.content_audit_enabled',
+        values.log_setting.content_audit_enabled,
+      ],
       [
         'log_setting.user_export_enabled',
         values.log_setting.user_export_enabled,
@@ -173,6 +181,29 @@ export function LogSettingsSection(props: LogSettingsSectionProps) {
                     <FormDescription>
                       {t(
                         "Record the client IP on every user's usage and error logs. Users can no longer turn off IP recording on their security page."
+                      )}
+                    </FormDescription>
+                  </SettingsSwitchContent>
+                  <FormControl>
+                    <Switch
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </SettingsSwitchItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name='log_setting.content_audit_enabled'
+              render={({ field }) => (
+                <SettingsSwitchItem>
+                  <SettingsSwitchContent>
+                    <FormLabel>{t('Content audit log')}</FormLabel>
+                    <FormDescription>
+                      {t(
+                        'Save every relay request body and the generated response to local files in the content_audit folder of the server log directory. These files contain user content and grow quickly.'
                       )}
                     </FormDescription>
                   </SettingsSwitchContent>

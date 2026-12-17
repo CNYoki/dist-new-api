@@ -45,6 +45,7 @@ function Fixture() {
             ForceRecordIpLogEnabled: false,
             'log_setting.user_export_enabled': true,
             'log_setting.max_range_days': 30,
+            'log_setting.content_audit_enabled': false,
             'system_task_setting.retention_days': 30,
           }}
         />
@@ -93,7 +94,7 @@ test('the page shows the log modules in order, each with its own controls', asyn
     'Server Log Management',
   ])
   const recording = screen.getByRole('group', { name: 'Log recording' })
-  expect(within(recording).getAllByRole('switch')).toHaveLength(2)
+  expect(within(recording).getAllByRole('switch')).toHaveLength(3)
   expect(
     within(recording).getByRole('switch', { name: 'Record quota usage' })
   ).toBeVisible()
@@ -102,6 +103,9 @@ test('the page shows the log modules in order, each with its own controls', asyn
       name: 'Force recording IP addresses',
     })
   ).toBeVisible()
+  expect(
+    within(recording).getByRole('switch', { name: 'Content audit log' })
+  ).not.toBeChecked()
   const search = screen.getByRole('group', { name: 'Log search and export' })
   expect(
     within(search).getByRole('switch', { name: 'Allow users to export logs' })
@@ -209,6 +213,20 @@ test('turning on forced IP recording saves only that option', async () => {
   await waitFor(() => expect(api.put).toHaveBeenCalledTimes(1))
   expect(api.put).toHaveBeenCalledWith('/api/option/', {
     key: 'ForceRecordIpLogEnabled',
+    value: true,
+  })
+})
+
+test('turning on the content audit log saves only that option', async () => {
+  const user = userEvent.setup()
+  await renderSettings()
+
+  await user.click(screen.getByRole('switch', { name: 'Content audit log' }))
+  await user.click(screen.getByRole('button', { name: 'Save log settings' }))
+
+  await waitFor(() => expect(api.put).toHaveBeenCalledTimes(1))
+  expect(api.put).toHaveBeenCalledWith('/api/option/', {
+    key: 'log_setting.content_audit_enabled',
     value: true,
   })
 })
