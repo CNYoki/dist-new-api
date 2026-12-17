@@ -3007,6 +3007,8 @@
     "Force JSON object or schema-conforming output": "強制輸出 JSON 物件或符合 Schema 的結果",
     "Force operation": "強制操作",
     "Force recording IP addresses": "強制記錄 IP 位址",
+    "Content audit log": "內容稽核日誌",
+    "Save every relay request body and the generated response to local files in the content_audit folder of the server log directory. These files contain user content and grow quickly.": "將每個轉發請求的請求內容及生成結果儲存到伺服器日誌目錄下 content_audit 資料夾中的本機檔案。這些檔案包含使用者內容，且增長較快。",
     "Force SMTP authentication using AUTH LOGIN method": "強制使用 AUTH LOGIN 方法進行 SMTP 認證",
     "Force-disabled two-factor authentication for the user": "強制關閉了用戶的兩步驗證",
     "Forest Whisper": "森林低語",

@@ -3007,6 +3007,8 @@
     "Force JSON object or schema-conforming output": "Принудительно вернуть JSON или соответствующий схеме вывод",
     "Force operation": "Выполнить принудительно",
     "Force recording IP addresses": "Принудительно записывать IP-адреса",
+    "Content audit log": "Журнал аудита содержимого",
+    "Save every relay request body and the generated response to local files in the content_audit folder of the server log directory. These files contain user content and grow quickly.": "Сохранять тело каждого проксируемого запроса и сгенерированный ответ в локальные файлы в папке content_audit каталога журналов сервера. Эти файлы содержат пользовательские данные и быстро растут.",
     "Force SMTP authentication using AUTH LOGIN method": "Принудительная аутентификация SMTP с использованием метода AUTH LOGIN",
     "Force-disabled two-factor authentication for the user": "Двухфакторная аутентификация пользователя принудительно отключена",
     "Forest Whisper": "Лесной шёпот",
