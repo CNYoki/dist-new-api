@@ -3007,6 +3007,8 @@
     "Force JSON object or schema-conforming output": "Forcer une sortie JSON ou conforme à un schéma",
     "Force operation": "Forcer l’opération",
     "Force recording IP addresses": "Forcer l'enregistrement des adresses IP",
+    "Content audit log": "Journal d'audit du contenu",
+    "Save every relay request body and the generated response to local files in the content_audit folder of the server log directory. These files contain user content and grow quickly.": "Enregistrer le corps de chaque requête relayée et la réponse générée dans des fichiers locaux du dossier content_audit du répertoire de journaux du serveur. Ces fichiers contiennent du contenu utilisateur et grossissent rapidement.",
     "Force SMTP authentication using AUTH LOGIN method": "Forcer l'authentification SMTP en utilisant la méthode AUTH LOGIN",
     "Force-disabled two-factor authentication for the user": "Authentification à deux facteurs désactivée de force pour l'utilisateur",
     "Forest Whisper": "Murmure forestier",

@@ -17,6 +17,9 @@ type LogSetting struct {
 	// MaxRangeDays is the longest time range a user can search in their logs
 	// and dashboard, and the longest range any export can cover.
 	MaxRangeDays int `json:"max_range_days"`
+	// ContentAuditEnabled saves every relay request body and the response
+	// returned to the client to local JSONL files under the log directory.
+	ContentAuditEnabled bool `json:"content_audit_enabled"`
 }
 
 var logSetting = LogSetting{

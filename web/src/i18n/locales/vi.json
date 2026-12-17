@@ -3007,6 +3007,8 @@
     "Force JSON object or schema-conforming output": "Bắt buộc xuất JSON hoặc theo schema",
     "Force operation": "Buộc thực hiện",
     "Force recording IP addresses": "Bắt buộc ghi địa chỉ IP",
+    "Content audit log": "Nhật ký kiểm tra nội dung",
+    "Save every relay request body and the generated response to local files in the content_audit folder of the server log directory. These files contain user content and grow quickly.": "Lưu nội dung mỗi yêu cầu chuyển tiếp và phản hồi được tạo vào các tệp cục bộ trong thư mục content_audit của thư mục nhật ký máy chủ. Các tệp này chứa nội dung người dùng và tăng kích thước nhanh.",
     "Force SMTP authentication using AUTH LOGIN method": "Bắt buộc xác thực SMTP sử dụng phương thức AUTH LOGIN",
     "Force-disabled two-factor authentication for the user": "Đã buộc tắt xác thực hai yếu tố của người dùng",
     "Forest Whisper": "Tiếng thì thầm rừng cây",
